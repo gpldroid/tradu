@@ -90,8 +90,10 @@
         const option=document.createElement("option"); option.value=code; option.textContent=label; select.append(option);
       });
     }
-    $("sourceLanguage").value=state.languages.some(x=>x[0]===previousSource)?previousSource:"ar";
-    $("targetLanguage").value=state.languages.some(x=>x[0]===previousTarget)?previousTarget:"en";
+    const sourceFallback=state.languages.some(x=>x[0]==="ar")?"ar":state.languages[0]?.[0];
+    const targetFallback=state.languages.some(x=>x[0]==="en")?"en":state.languages[Math.min(1,state.languages.length-1)]?.[0];
+    $("sourceLanguage").value=state.languages.some(x=>x[0]===previousSource)?previousSource:(sourceFallback || "");
+    $("targetLanguage").value=state.languages.some(x=>x[0]===previousTarget)?previousTarget:(targetFallback || sourceFallback || "");
     updateLanguageHints();
   }
   function updateLanguageHints() {
