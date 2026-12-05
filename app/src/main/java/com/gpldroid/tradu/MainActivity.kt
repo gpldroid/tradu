@@ -25,7 +25,7 @@ import com.google.mlkit.nl.translate.TranslateLanguage
 import java.util.Locale
 
 class MainActivity : Activity(), TextToSpeech.OnInitListener {
-    private data class LanguageOption(val code: String, val label: String)
+    private data class LanguageOption(val code: String, val label: String) {\n        override fun toString(): String = label\n    }
 
     private lateinit var sourceSpinner: Spinner
     private lateinit var targetSpinner: Spinner
