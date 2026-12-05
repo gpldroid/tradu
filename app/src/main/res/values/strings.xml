@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tradu</string>
+    <string name="source_language">Source language</string>
+    <string name="target_language">Target language</string>
+    <string name="source_hint">Speak or type text to translate</string>
+    <string name="translate">Translate</string>
+    <string name="listen">Speak</string>
+    <string name="stop_listening">Stop</string>
+    <string name="translation_placeholder">Your translation will appear here</string>
+</resources>
