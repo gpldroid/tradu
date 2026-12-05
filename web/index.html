@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="Tradu — مترجم صوتي ونصي مباشر مع التعرف على الكلام والترجمة وتشغيل النطق.">
+  <meta name="robots" content="index,follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Tradu — مترجم صوتي فوري</title>
+  <link rel="canonical" href="https://gpldroid.github.io/tradu/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%234f6df5'/%3E%3Cpath d='M18 20h28M32 20v28M22 48h20' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Tradu home">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>Tradu</span>
+    </a>
+    <div class="top-actions">
+      <span class="privacy-note"><span class="status-dot"></span><span data-i18n="browserProcessing">معالجة من المتصفح</span></span>
+      <button class="icon-button" id="settingsButton" type="button" aria-haspopup="dialog" aria-controls="settingsDialog" data-i18n-aria="settings">الإعدادات</button>
+      <button class="language-button" id="languageToggle" type="button" aria-label="Switch language">EN</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">ترجمة صوتية ونصية</span></div>
+      <h1 data-i18n="headline">تحدث بلغتك.<br><span>ودع Tradu يتولى الباقي.</span></h1>
+      <p data-i18n="subheadline">اكتب أو تحدث، ترجم بين اللغات، ثم استمع إلى النتيجة بصوت واضح.</p>
+    </section>
+
+    <section class="translator-card" aria-label="Translator">
+      <div class="language-bar">
+        <label class="language-select-wrap">
+          <span data-i18n="from">من</span>
+          <select id="sourceLanguage" aria-label="Source language"></select>
+        </label>
+        <button id="swapLanguages" class="swap-button" type="button" aria-label="Swap languages" title="Swap languages">⇄</button>
+        <label class="language-select-wrap">
+          <span data-i18n="to">إلى</span>
+          <select id="targetLanguage" aria-label="Target language"></select>
+        </label>
+      </div>
+
+      <div class="translation-panels">
+        <section class="text-panel source-panel">
+          <div class="panel-heading">
+            <span data-i18n="sourceText">النص الأصلي</span>
+            <span class="panel-hint" id="sourceLanguageHint">—</span>
+          </div>
+          <textarea id="sourceText" maxlength="5000" placeholder="اكتب النص هنا أو استخدم الميكروفون…" data-i18n-placeholder="sourcePlaceholder" spellcheck="true"></textarea>
+          <div class="panel-footer">
+            <span class="char-count" id="charCount">0 / 5000</span>
+            <div class="panel-actions">
+              <button class="small-action" id="clearSource" type="button" data-i18n="clear">مسح</button>
+              <button class="mic-button" id="microphoneButton" type="button">
+                <span class="mic-icon" aria-hidden="true">●</span><span id="micLabel" data-i18n="speak">تحدث</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="text-panel result-panel" aria-live="polite" aria-atomic="true">
+          <div class="panel-heading">
+            <span data-i18n="translation">الترجمة</span>
+            <span class="panel-hint" id="targetLanguageHint">—</span>
+          </div>
+          <div id="translatedText" class="translation-output" tabindex="0" data-i18n="translationPlaceholder">ستظهر الترجمة هنا</div>
+          <div class="panel-footer">
+            <span class="result-state" id="resultState" role="status" data-i18n="ready">جاهز للترجمة</span>
+            <div class="panel-actions">
+              <button class="small-action" id="copyTranslation" type="button" disabled data-i18n="copy">نسخ</button>
+              <button class="listen-button" id="listenButton" type="button" disabled>
+                <span aria-hidden="true">◖))</span><span data-i18n="listen">استمع</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="translate-row">
+        <p class="privacy-caption" data-i18n="privacyCaption">لا يخزن Tradu نصوصك؛ قد تُرسل إلى مزود الترجمة الذي تختاره.</p>
+        <button id="translateButton" class="translate-button" type="button">
+          <span aria-hidden="true">✦</span><span data-i18n="translate">ترجم الآن</span><span aria-hidden="true">←</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="feature-strip" aria-label="Features">
+      <article><span class="feature-icon">◉</span><div><h2 data-i18n="featureVoice">إدخال صوتي</h2><p data-i18n="featureVoiceDesc">تحدث مباشرة عبر ميكروفون جهازك.</p></div></article>
+      <article><span class="feature-icon">文</span><div><h2 data-i18n="featureTranslate">ترجمة فورية</h2><p data-i18n="featureTranslateDesc">ترجم النصوص إلى اللغة التي تختارها.</p></div></article>
+      <article><span class="feature-icon">♫</span><div><h2 data-i18n="featureSpeech">نطق الترجمة</h2><p data-i18n="featureSpeechDesc">استمع إلى النص المترجم بصوت الجهاز.</p></div></article>
+    </section>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> Tradu</span>
+      <span data-i18n="footerNote">تعمل ميزات الصوت وفق دعم المتصفح والجهاز.</span>
+      <a href="https://github.com/gpldroid/tradu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </footer>
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="dialog-header">
+      <div><span class="eyebrow" data-i18n="preferences">التفضيلات</span><h2 id="settingsTitle" data-i18n="settings">إعدادات الترجمة</h2></div>
+      <button class="close-button" value="close" aria-label="Close settings">×</button>
+    </form>
+    <div class="settings-content">
+      <p class="settings-description" data-i18n="providerDescription">يمكن استخدام واجهة Translator المدمجة في بعض المتصفحات، أو ربط خادم LibreTranslate متوافق.</p>
+      <label for="translationEndpoint" data-i18n="endpoint">عنوان خدمة الترجمة (LibreTranslate)</label>
+      <input id="translationEndpoint" type="url" inputmode="url" placeholder="https://your-libretranslate.example/translate" autocomplete="url">
+      <label for="translationApiKey" data-i18n="apiKey">مفتاح API (اختياري)</label>
+      <input id="translationApiKey" type="password" placeholder="API key" autocomplete="off">
+      <p class="field-note" data-i18n="keyNote">لا يتم حفظ مفتاح API في المتصفح. استخدم خدمة تثق بها وتحقق من سياسة الخصوصية الخاصة بها.</p>
+      <div class="settings-actions">
+        <button id="saveSettings" class="translate-button" type="button" data-i18n="save">حفظ الإعدادات</button>
+        <button id="testConnection" class="secondary-button" type="button" data-i18n="test">اختبار الاتصال</button>
+      </div>
+      <p id="settingsStatus" class="settings-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
