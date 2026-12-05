@@ -265,7 +265,7 @@
   $("settingsButton").addEventListener("click",()=>{$("settingsStatus").textContent="";endpointInput.value=localStorage.getItem("tradu.endpoint")||"";$("settingsDialog").showModal();});
   $("saveSettings").addEventListener("click",()=>{
     const endpoint=endpointInput.value.trim();
-    if(endpoint){try{const url=new URL(endpoint);if(!["https:","http:"].includes(url.protocol))throw new Error();localStorage.setItem("tradu.endpoint",endpoint);}catch{$("settingsStatus").textContent=t("connectionFailed");return;}}
+    if(endpoint){try{const url=new URL(endpoint);if(url.protocol!=="https:")throw new Error();localStorage.setItem("tradu.endpoint",endpoint);}catch{$("settingsStatus").textContent=t("connectionFailed");return;}}
     else localStorage.removeItem("tradu.endpoint");
     state.apiKey=apiKeyInput.value.trim();$("settingsStatus").textContent=t("saved");loadRemoteLanguages();
   });
